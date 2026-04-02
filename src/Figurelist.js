@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import BasicFigure from "./BasicFigure";
+import styles from "./Figurelist.module.css";
 
 function Figurelist() {
   const [imageSourceURL, setimageSourceURL] = useState('');
@@ -47,14 +48,17 @@ function Figurelist() {
 
       <br />
 
-      {cardList.map((card, index) => (
-        <BasicFigure
-          key={card.id}
-          imageSourceURL={card.imageSourceURL}
-          imageCaption={card.imageCaption}
-          removecard={() => removeCardFromList(index)}
-        />
-      ))}
+
+      <div className={styles.cardContainer}>
+        {cardList.map((card, index) => (
+            <BasicFigure
+            key={card.id}
+            imageSourceURL={card.imageSourceURL}
+            imageCaption={card.imageCaption}
+            removecard={() => removeCardFromList(index)}
+            />
+        ))}
+      </div>
     </div>
   );
 }
