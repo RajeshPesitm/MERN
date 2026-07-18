@@ -1,14 +1,12 @@
-const http = require('http');
+const express = require('express');
+const app = express();
+const port = 5001; // Using port 5001 so it doesn't conflict with the other server
 
-const hostname = '127.0.0.1'; // Means "localhost" (your own computer)
-const port = 5001;
-
-const server = http.createServer((req, res) => {
-  res.statusCode = 200;                  // HTTP status code 200 = Success
-  res.setHeader('Content-Type', 'text/plain');
-  res.end('Hello World from Raw Node.js!\n'); // Message sent to browser
+// Define what happens when someone visits the homepage ("/")
+app.get('/', (req, res) => {
+  res.send('Hello World from Express.js!');
 });
 
-server.listen(port, hostname, () => {
-  console.log(`Node.js server running at http://${hostname}:${port}/`);
+app.listen(port, () => {
+  console.log(`Express server running at http://localhost:${port}/`);
 });
