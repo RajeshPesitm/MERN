@@ -1,48 +1,48 @@
-Prompt  
-branches are like separate workspace in git repository.  
-if this understanding is right,  then help me create a new branch / or a separate workspace in the same repo.  
-this separate workspace should contain no previous commits, it should be empty  
+# Work done in this commit: Create a server only with Node.js (No express)
+## 📂 Step 1: Set Up Your Project Folder (skip if done already)
+Create a clean workspace for your code. Run these commands in your terminal:
 
-Yes, your understanding is exactly right! Branches act like isolated workspaces where you can change code without affecting the main project.
-To create a completely empty workspace with no history or previous commits, you need to create what Git calls an orphan branch. [4, 5, 6] 
-Here is how to do it step-by-step:
-## 1. Create the Empty Branch
-Run this command in your terminal. Replace my-empty-branch with your preferred workspace name:
+   1. Create a new folder:
+   
+   mkdir hello-world-server
+   
+   2. Navigate into it:
+   
+   cd hello-world-server
+   
+   3. Initialize the project:
+   
+   npm init -y
+   
+   This automatically creates a package.json file to manage your project configurations.
 
-```
-git checkout --orphan my-empty-branch
-```
+------------------------------
+## 📝 Step 3: Create the Node.js Alone Server (No Express)
 
-Note: This creates the branch and switches you into it immediately.
-## 2. Clear the Workspace
-Even though the branch has no history, Git automatically copies your existing files into the working directory. You must remove them to start completely fresh:
+   1. Create a file named server.js inside your folder.
+   2. Open it in a text editor (like VS Code or Notepad) and paste this code:
+```
+const http = require('http');
+const hostname = '127.0.0.1'; // Means "localhost" (your own computer)const port = 5001;
+const server = http.createServer((req, res) => {
+  res.statusCode = 200;                  // HTTP status code 200 = Success
+  res.setHeader('Content-Type', 'text/plain');
+  res.end('Hello World from Raw Node.js!\n'); // Message sent to browser
+});
 
+server.listen(port, hostname, () => {
+  console.log(`Node.js server running at http://${hostname}:${port}/`);
+});
 ```
-git rm -rf .
-git clean -fd
-```
+## 🚀 How to Run It:
 
-Warning: This only clears the staging area for this new branch. Your files on your main branch are completely safe.
-## 3. Save Your First Change
-An orphan branch does not officially exist until you make your very first commit. Create a new file and commit it
+   1. In your terminal, type:
+   ```
+   node server.js
+   ```
+   2. You will see: Node.js server running at http://127.0.0
+   3. Open your web browser and go to: http://localhost:5001
+   4. To stop the server, go back to the terminal and press Ctrl + C.
 
-*for Windows*
-```
-echo "# New Workspace" > README.md
-```
-*for ubuntu*
-```
-touch README.md
-```
-```
-git add README.md
-git commit -m "empty branch with only README file"
-```
 
-## 4. Push to the Cloud (Optional)
-If you use GitHub
-
-```
-git push origin my-empty-branch
-```
-
+[Install Node.js](./Guide_Instal_Node_JS) – Installation Guides Node.js
